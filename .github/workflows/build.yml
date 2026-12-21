@@ -1,0 +1,131 @@
+name: BreakC Custom Git/AUR Compiler
+
+on:
+  push:
+    paths: ['packages.txt']
+  workflow_dispatch:
+  schedule:
+    - cron: '40 21 * * *'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-custom:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base-devel
+      options: --privileged
+
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [v2, v3, v4]
+
+    steps:
+      - name: Repoyu Cek
+        uses: actions/checkout@v4
+
+      - name: Sistemi Guncelle ve Araclari Kur
+        run: |
+          pacman-key --init
+          pacman-key --populate archlinux
+          pacman -Syu --noconfirm git devtools sudo base-devel help2man cmake meson ninja rust cargo
+
+      - name: Git Kaynaklarini Cek, Generic Derle ve Depoya Yukle
+        env:
+          GH_TOKEN: ${{ secrets.BREAKC_TOKEN }}
+          TARGET_REPO: ${{ github.repository_owner }}/base-${{ matrix.arch }}
+        run: |
+          export GIT_TERMINAL_PROMPT=0
+          HOST=$(echo "Z2l0aHViLmNvbQ==" | base64 -d)
+          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@${HOST}/${TARGET_REPO}.git" /storage
+          mkdir -p /out /build
+
+          printf '\nPACKAGER="breakc (BreakCompiler) <comp@base-os.vercel.app>"\n' >> /etc/makepkg.conf
+
+          useradd -m builder
+          echo "builder ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+          mkdir -p /home/builder/tmp
+          chmod 1777 /tmp /var/tmp /home/builder/tmp
+          chmod 777 /out
+
+          while IFS= read -r line || [ -n "$line" ]; do
+            line=$(echo "$line" | tr -d '\r' | xargs)
+            [[ -z "$line" || "$line" == \#* ]] && continue
+
+            if [[ "$line" != http* ]]; then
+              REPO_URL="https://${HOST}/${line}.git"
+            else
+              REPO_URL="$line"
+            fi
+
+            DIR_NAME=$(basename "$REPO_URL" .git)
+            echo "=== KONTROL EDILIYOR: $DIR_NAME ($REPO_URL) [${{ matrix.arch }}] ==="
+
+            cd /build
+            rm -rf "$DIR_NAME"
+            if ! git clone --depth 1 "$REPO_URL" "$DIR_NAME"; then
+              echo "UYARI: $REPO_URL klonlanamadi, geciliyor..."
+              continue
+            fi
+            cd "$DIR_NAME"
+
+            if [ ! -f PKGBUILD ]; then
+              echo "UYARI: $DIR_NAME icinde PKGBUILD bulunamadi, geciliyor..."
+              continue
+            fi
+
+            chown -R builder:builder . /home/builder
+
+            PKG_INFO=$(su builder -c "makepkg --packagelist" | head -n 1)
+            PKG_FILE_BASE=$(basename "$PKG_INFO" | sed -E 's/-(x86_64|any)\.pkg\.tar.*//')
+
+            if ls "/storage/${PKG_FILE_BASE}-"*.pkg.tar.zst 1> /dev/null 2>&1; then
+              echo "GUNCEL: $PKG_FILE_BASE"
+              continue
+            fi
+
+            echo "=== DERLENIYOR: $PKG_FILE_BASE [${{ matrix.arch }}] ==="
+            if su builder -c "TMPDIR=/home/builder/tmp makepkg -s --noconfirm --nocheck --skippgpcheck"; then
+              find . -maxdepth 1 -name "*.pkg.tar.zst" -size -98M -exec cp {} /out/ \;
+            else
+              echo "UYARI: $DIR_NAME derlenemedi, geciliyor..."
+            fi
+            rm -rf /build/*
+          done < "$GITHUB_WORKSPACE/packages.txt"
+
+      - name: Mimari Deposuna (base-vX) Yukle ve DB Guncelle
+        env:
+          GH_TOKEN: ${{ secrets.BREAKC_TOKEN }}
+          TARGET_REPO: ${{ github.repository_owner }}/base-${{ matrix.arch }}
+        run: |
+          if ! ls /out/*.pkg.tar.zst 1> /dev/null 2>&1; then
+            echo "Yeni derlenen paket yok."
+            exit 0
+          fi
+
+          git config --global user.name "breakc"
+          git config --global user.email "comp@base-os.vercel.app"
+
+          cd /storage
+          for pkgfile in /out/*.pkg.tar.zst; do
+            BASE_NAME=$(basename "$pkgfile" | sed -E 's/-[0-9].*//')
+            rm -f "/storage/${BASE_NAME}-"*.pkg.tar.zst
+            cp "$pkgfile" "/storage/"
+          done
+
+          repo-add "base-${{ matrix.arch }}.db.tar.gz" *.pkg.tar.zst
+
+          rm -f "base-${{ matrix.arch }}.db" "base-${{ matrix.arch }}.files"
+          cp "base-${{ matrix.arch }}.db.tar.gz" "base-${{ matrix.arch }}.db"
+          cp "base-${{ matrix.arch }}.files.tar.gz" "base-${{ matrix.arch }}.files"
+
+          git add .
+          git commit -m "Update custom generic packages (${{ matrix.arch }}) via breakc" || exit 0
+
+          for i in {1..5}; do
+            git pull --rebase origin main && git push origin main && break
+            sleep 3
+          done
