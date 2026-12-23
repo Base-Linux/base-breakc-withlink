@@ -23,3 +23,4 @@ https://aur.archlinux.org/ungoogled-chromium-bin.git
 https://aur.archlinux.org/zoom.git
 https://aur.archlinux.org/android-studio.git
 https://aur.archlinux.org/discord-phoenix.git
+https://aur.archlinux.org/epic-games-launcher-bin.git
