@@ -1,0 +1,65 @@
+name: Sync AUR -bin Packages
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 21 * * *'
+
+permissions:
+  contents: write
+
+env:
+  AUR_LIST_FILE: aur-bin-packages.txt
+
+jobs:
+  sync-bin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repoyu Cek
+        uses: actions/checkout@v4
+
+      - name: AUR -bin Paketlerini Dosyaya Yaz
+        run: |
+          python3 - <<'EOF'
+          import gzip
+          import json
+          import os
+          import urllib.request
+
+          out_file = os.environ["AUR_LIST_FILE"]
+          url = "https://aur.archlinux.org/packages-meta-ext-v1.json.gz"
+          req = urllib.request.Request(
+              url,
+              headers={"User-Agent": "BreakC-Bin-Sync/1.0"}
+          )
+
+          with urllib.request.urlopen(req, timeout=60) as resp:
+              raw_gz = resp.read()
+
+          data = json.loads(gzip.decompress(raw_gz).decode("utf-8"))
+
+          bin_pkgs = sorted({
+              f"https://aur.archlinux.org/{item['Name']}.git"
+              for item in data
+              if isinstance(item, dict) and item.get("Name", "").endswith("-bin")
+          })
+
+          with open(out_file, "w", encoding="utf-8") as f:
+              for entry in bin_pkgs:
+                  f.write(entry + "\n")
+
+          print(f"{out_file} olusturuldu. Toplam -bin paket: {len(bin_pkgs)}")
+          EOF
+
+      - name: Degisiklik Varsa Commit ve Push Yap
+        run: |
+          if git diff --quiet -- "$AUR_LIST_FILE"; then
+            echo "$AUR_LIST_FILE degismedi."
+            exit 0
+          fi
+
+          git config --global user.name "breakc-bot"
+          git config --global user.email "comp@base-os.vercel.app"
+          git add "$AUR_LIST_FILE"
+          git commit -m "Update ${AUR_LIST_FILE}"
+          git push
