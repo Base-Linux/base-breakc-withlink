@@ -13,6 +13,7 @@ concurrency:
 
 env:
   RELEASE_REPO: Base-Linux/base-noV
+  RELEASE_TAG: packages
   REPO_NAME: base-noV
 
 jobs:
@@ -21,11 +22,6 @@ jobs:
     container:
       image: archlinux:base-devel
       options: --privileged
-
-    strategy:
-      fail-fast: false
-      matrix:
-        arch: [v2, v3, v4]
 
     steps:
       - name: Repoyu Cek
@@ -37,13 +33,11 @@ jobs:
           pacman-key --populate archlinux
           pacman -Syu --noconfirm git devtools sudo base-devel help2man cmake meson ninja rust cargo curl jq
 
-      - name: Mevcut DB ve Paketleri Cek, Derle
+      - name: Mevcut DB'yi Cek ve Paketleri Derle
         env:
           GH_TOKEN: ${{ secrets.BREAKC_TOKEN }}
-          RELEASE_TAG: ${{ env.REPO_NAME }}-${{ matrix.arch }}
         run: |
           export GIT_TERMINAL_PROMPT=0
-          API=$(echo "YXBpLmdpdGh1Yi5jb20=" | base64 -d)
           HOST=$(echo "Z2l0aHViLmNvbQ==" | base64 -d)
 
           mkdir -p /storage /out /build /home/builder/tmp
@@ -71,7 +65,7 @@ jobs:
             fi
 
             DIR_NAME=$(basename "$REPO_URL" .git)
-            echo "=== KONTROL EDILIYOR: $DIR_NAME ($REPO_URL) [${{ matrix.arch }}] ==="
+            echo "=== KONTROL EDILIYOR: $DIR_NAME ($REPO_URL) ==="
 
             cd /build
             rm -rf "$DIR_NAME"
@@ -97,7 +91,7 @@ jobs:
               continue
             fi
 
-            echo "=== DERLENIYOR: $PKG_BASENAME [${{ matrix.arch }}] ==="
+            echo "=== DERLENIYOR: $PKG_BASENAME ==="
             if su builder -c "TMPDIR=/home/builder/tmp makepkg -s --noconfirm --nocheck --skippgpcheck"; then
               find . -maxdepth 1 -name "*.pkg.tar.*" -exec cp {} /out/ \;
             else
@@ -106,10 +100,9 @@ jobs:
             rm -rf /build/*
           done < "$GITHUB_WORKSPACE/packages.txt"
 
-      - name: Paketleri ve DB Dosyalarini Base-Linux/base-noV Release'e Yukle
+      - name: Paketleri ve DB Dosyalarini Release'e Yukle
         env:
           GH_TOKEN: ${{ secrets.BREAKC_TOKEN }}
-          RELEASE_TAG: ${{ env.REPO_NAME }}-${{ matrix.arch }}
         run: |
           if ! ls /out/*.pkg.tar.* 1> /dev/null 2>&1; then
             echo "Yeni derlenen paket yok."
@@ -126,7 +119,7 @@ jobs:
           if [ -z "$REL_ID" ]; then
             REL_JSON=$(curl -s -X POST -H "Authorization: Bearer ${GH_TOKEN}" \
               -H "Content-Type: application/json" \
-              -d "{\"tag_name\":\"${RELEASE_TAG}\",\"name\":\"${REPO_NAME} (${{ matrix.arch }})\",\"body\":\"Automated packages and pacman database\"}" \
+              -d "{\"tag_name\":\"${RELEASE_TAG}\",\"name\":\"${REPO_NAME} Packages\",\"body\":\"Automated packages and pacman database\"}" \
               "https://${API}/repos/${RELEASE_REPO}/releases")
             REL_ID=$(echo "$REL_JSON" | jq -r '.id // empty')
           fi
