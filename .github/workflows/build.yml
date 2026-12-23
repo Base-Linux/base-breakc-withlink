@@ -44,10 +44,15 @@ jobs:
           chmod 1777 /tmp /var/tmp /home/builder/tmp
           chmod 777 /out /storage
 
+          if [ ! -f "$GITHUB_WORKSPACE/packages.txt" ]; then
+            echo "UYARI: packages.txt bulunamadi, islem atlaniyor."
+            exit 0
+          fi
+
           DB_URL="https://${HOST}/${RELEASE_REPO}/releases/download/${RELEASE_TAG}/${REPO_NAME}.db.tar.gz"
           FILES_URL="https://${HOST}/${RELEASE_REPO}/releases/download/${RELEASE_TAG}/${REPO_NAME}.files.tar.gz"
-          curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" "$DB_URL" -o "/storage/${REPO_NAME}.db.tar.gz" || true
-          curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" "$FILES_URL" -o "/storage/${REPO_NAME}.files.tar.gz" || true
+          curl -fsSL --retry 3 --retry-delay 2 -H "Authorization: Bearer ${GH_TOKEN}" "$DB_URL" -o "/storage/${REPO_NAME}.db.tar.gz" || true
+          curl -fsSL --retry 3 --retry-delay 2 -H "Authorization: Bearer ${GH_TOKEN}" "$FILES_URL" -o "/storage/${REPO_NAME}.files.tar.gz" || true
 
           printf '\nPACKAGER="breakc (BreakCompiler) <comp@base-os.vercel.app>"\nCOMPRESSZST=(zstd -c -T0 --ultra -20 -)\n' >> /etc/makepkg.conf
 
@@ -82,22 +87,22 @@ jobs:
 
             chown -R builder:builder . /home/builder
 
-            PKG_INFO=$(su builder -c "makepkg --packagelist" | head -n 1)
+            PKG_INFO=$(su builder -c "makepkg --packagelist" 2>/dev/null | head -n 1 || true)
             PKG_BASENAME=$(basename "$PKG_INFO")
             PKG_VER_REL=$(echo "$PKG_BASENAME" | sed -E 's/-(x86_64|any)\.pkg\.tar\..*//')
 
-            if [ -f "/storage/${REPO_NAME}.db.tar.gz" ] && tar -ztf "/storage/${REPO_NAME}.db.tar.gz" 2>/dev/null | grep -q "^${PKG_VER_REL}/"; then
+            if [ -n "$PKG_VER_REL" ] && [ -f "/storage/${REPO_NAME}.db.tar.gz" ] && tar -ztf "/storage/${REPO_NAME}.db.tar.gz" 2>/dev/null | grep -q "^${PKG_VER_REL}/"; then
               echo "GUNCEL: $PKG_VER_REL"
               continue
             fi
 
-            echo "=== DERLENIYOR: $PKG_BASENAME ==="
+            echo "=== DERLENIYOR: ${PKG_BASENAME:-$DIR_NAME} ==="
             if su builder -c "TMPDIR=/home/builder/tmp makepkg -s --noconfirm --nocheck --skippgpcheck"; then
               find . -maxdepth 1 -name "*.pkg.tar.*" -exec cp {} /out/ \;
             else
               echo "UYARI: $DIR_NAME derlenemedi, geciliyor..."
             fi
-            rm -rf /build/*
+            rm -rf /build/* /build/.[!.]* /build/..?* 2>/dev/null || true
           done < "$GITHUB_WORKSPACE/packages.txt"
 
       - name: Paketleri ve DB Dosyalarini Release'e Yukle
@@ -112,16 +117,16 @@ jobs:
           API=$(echo "YXBpLmdpdGh1Yi5jb20=" | base64 -d)
           UPL=$(echo "dXBsb2Fkcy5naXRodWIuY29t" | base64 -d)
 
-          REL_JSON=$(curl -s -H "Authorization: Bearer ${GH_TOKEN}" \
-            "https://${API}/repos/${RELEASE_REPO}/releases/tags/${RELEASE_TAG}")
-          REL_ID=$(echo "$REL_JSON" | jq -r '.id // empty')
+          REL_JSON=$(curl -fsSL --retry 3 --retry-delay 2 -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://${API}/repos/${RELEASE_REPO}/releases/tags/${RELEASE_TAG}" || true)
+          REL_ID=$(echo "$REL_JSON" | jq -r '.id // empty' || true)
 
           if [ -z "$REL_ID" ]; then
-            REL_JSON=$(curl -s -X POST -H "Authorization: Bearer ${GH_TOKEN}" \
+            REL_JSON=$(curl -fsSL --retry 3 --retry-delay 2 -X POST -H "Authorization: Bearer ${GH_TOKEN}" \
               -H "Content-Type: application/json" \
               -d "{\"tag_name\":\"${RELEASE_TAG}\",\"name\":\"${REPO_NAME} Packages\",\"body\":\"Automated packages and pacman database\"}" \
-              "https://${API}/repos/${RELEASE_REPO}/releases")
-            REL_ID=$(echo "$REL_JSON" | jq -r '.id // empty')
+              "https://${API}/repos/${RELEASE_REPO}/releases" || true)
+            REL_ID=$(echo "$REL_JSON" | jq -r '.id // empty' || true)
           fi
 
           if [ -z "$REL_ID" ]; then
@@ -131,18 +136,19 @@ jobs:
 
           upload_asset() {
             local file_path="$1"
+            [ -f "$file_path" ] || return 0
             local asset_name
             asset_name=$(basename "$file_path")
 
-            EXISTING_ASSETS=$(curl -s -H "Authorization: Bearer ${GH_TOKEN}" \
-              "https://${API}/repos/${RELEASE_REPO}/releases/${REL_ID}/assets?per_page=100")
+            EXISTING_ASSETS=$(curl -fsSL --retry 3 --retry-delay 2 -H "Authorization: Bearer ${GH_TOKEN}" \
+              "https://${API}/repos/${RELEASE_REPO}/releases/${REL_ID}/assets?per_page=100" || echo "[]")
 
-            for asset_id in $(echo "$EXISTING_ASSETS" | jq -r --arg name "$asset_name" '.[] | select(.name == $name) | .id'); do
-              curl -s -X DELETE -H "Authorization: Bearer ${GH_TOKEN}" \
-                "https://${API}/repos/${RELEASE_REPO}/releases/assets/${asset_id}" > /dev/null
+            for asset_id in $(echo "$EXISTING_ASSETS" | jq -r --arg name "$asset_name" '.[] | select(.name == $name) | .id' || true); do
+              curl -fsSL --retry 3 --retry-delay 2 -X DELETE -H "Authorization: Bearer ${GH_TOKEN}" \
+                "https://${API}/repos/${RELEASE_REPO}/releases/assets/${asset_id}" > /dev/null || true
             done
 
-            curl -fsSL -X POST -H "Authorization: Bearer ${GH_TOKEN}" \
+            curl -fsSL --retry 5 --retry-delay 3 -X POST -H "Authorization: Bearer ${GH_TOKEN}" \
               -H "Content-Type: application/octet-stream" \
               --data-binary @"$file_path" \
               "https://${UPL}/repos/${RELEASE_REPO}/releases/${REL_ID}/assets?name=${asset_name}" > /dev/null
@@ -153,19 +159,43 @@ jobs:
           DB_TAR="${REPO_NAME}.db.tar.gz"
           FILES_TAR="${REPO_NAME}.files.tar.gz"
 
-          repo-add -R "$DB_TAR" /out/*.pkg.tar.*
+          if [ -f "$DB_TAR" ]; then
+            while IFS= read -r old_file; do
+              [ -n "$old_file" ] && [ ! -e "/storage/$old_file" ] && touch "/storage/$old_file"
+            done < <(tar -xOzf "$DB_TAR" '*/desc' 2>/dev/null | awk '/^%FILENAME%$/{getline; print}' || true)
+          fi
+
+          ADDED_COUNT=0
+          for pkgfile in /out/*.pkg.tar.*; do
+            [ -e "$pkgfile" ] || continue
+            if repo-add -R "$DB_TAR" "$pkgfile"; then
+              ADDED_COUNT=$((ADDED_COUNT + 1))
+            else
+              echo "UYARI: $pkgfile veritabanina eklenemedi, atlaniyor."
+              rm -f "$pkgfile"
+            fi
+          done
+
+          if [ -f "$DB_TAR" ]; then
+            while IFS= read -r old_file; do
+              [ -n "$old_file" ] && rm -f "/storage/$old_file"
+            done < <(tar -xOzf "$DB_TAR" '*/desc' 2>/dev/null | awk '/^%FILENAME%$/{getline; print}' || true)
+          fi
+
+          if [ "$ADDED_COUNT" -eq 0 ]; then
+            echo "UYARI: Veritabanina eklenebilecek gecerli yeni paket bulunamadi."
+            exit 0
+          fi
 
           rm -f "${REPO_NAME}.db" "${REPO_NAME}.files"
           cp "$DB_TAR" "${REPO_NAME}.db"
           [ -f "$FILES_TAR" ] && cp "$FILES_TAR" "${REPO_NAME}.files"
 
           for pkgfile in /out/*.pkg.tar.*; do
-            upload_asset "$pkgfile"
+            [ -e "$pkgfile" ] && upload_asset "$pkgfile"
           done
 
           upload_asset "/storage/${DB_TAR}"
           upload_asset "/storage/${REPO_NAME}.db"
-          if [ -f "/storage/${FILES_TAR}" ]; then
-            upload_asset "/storage/${FILES_TAR}"
-            upload_asset "/storage/${REPO_NAME}.files"
-          fi
+          upload_asset "/storage/${FILES_TAR}"
+          upload_asset "/storage/${REPO_NAME}.files"
