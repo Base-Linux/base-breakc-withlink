@@ -1,2 +1,9 @@
 Base-Linux/kitsu-browser
 https://aur.archlinux.org/google-chrome.git
+https://aur.archlinux.org/brave-bin.git
+https://aur.archlinux.org/zen-browser-bin.git
+https://aur.archlinux.org/ladybird-bin.git
+https://aur.archlinux.org/brave-origin-bin.git
+https://aur.archlinux.org/helium-browser-bin.git
+https://aur.archlinux.org/tor-browser-bin.git
+https://aur.archlinux.org/mullvad-browser-bin.git
