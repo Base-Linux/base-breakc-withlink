@@ -11,6 +11,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  RELEASE_REPO: Base-Linux/base-noV
+  REPO_NAME: base-noV
+
 jobs:
   build-custom:
     runs-on: ubuntu-latest
@@ -31,25 +35,30 @@ jobs:
         run: |
           pacman-key --init
           pacman-key --populate archlinux
-          pacman -Syu --noconfirm git devtools sudo base-devel help2man cmake meson ninja rust cargo
+          pacman -Syu --noconfirm git devtools sudo base-devel help2man cmake meson ninja rust cargo curl jq
 
-      - name: Git Kaynaklarini Cek, Generic Derle ve Depoya Yukle
+      - name: Mevcut DB ve Paketleri Cek, Derle
         env:
           GH_TOKEN: ${{ secrets.BREAKC_TOKEN }}
-          TARGET_REPO: ${{ github.repository_owner }}/base-${{ matrix.arch }}
+          RELEASE_TAG: ${{ env.REPO_NAME }}-${{ matrix.arch }}
         run: |
           export GIT_TERMINAL_PROMPT=0
+          API=$(echo "YXBpLmdpdGh1Yi5jb20=" | base64 -d)
           HOST=$(echo "Z2l0aHViLmNvbQ==" | base64 -d)
-          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@${HOST}/${TARGET_REPO}.git" /storage
-          mkdir -p /out /build
+
+          mkdir -p /storage /out /build /home/builder/tmp
+          chmod 1777 /tmp /var/tmp /home/builder/tmp
+          chmod 777 /out /storage
+
+          DB_URL="https://${HOST}/${RELEASE_REPO}/releases/download/${RELEASE_TAG}/${REPO_NAME}.db.tar.gz"
+          FILES_URL="https://${HOST}/${RELEASE_REPO}/releases/download/${RELEASE_TAG}/${REPO_NAME}.files.tar.gz"
+          curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" "$DB_URL" -o "/storage/${REPO_NAME}.db.tar.gz" || true
+          curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" "$FILES_URL" -o "/storage/${REPO_NAME}.files.tar.gz" || true
 
           printf '\nPACKAGER="breakc (BreakCompiler) <comp@base-os.vercel.app>"\nCOMPRESSZST=(zstd -c -T0 --ultra -20 -)\n' >> /etc/makepkg.conf
 
-          useradd -m builder
-          echo "builder ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
-          mkdir -p /home/builder/tmp
-          chmod 1777 /tmp /var/tmp /home/builder/tmp
-          chmod 777 /out
+          id builder >/dev/null 2>&1 || useradd -m builder
+          grep -q "^builder ALL=(ALL) NOPASSWD: ALL" /etc/sudoers || echo "builder ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 
           while IFS= read -r line || [ -n "$line" ]; do
             line=$(echo "$line" | tr -d '\r' | xargs)
@@ -80,29 +89,29 @@ jobs:
             chown -R builder:builder . /home/builder
 
             PKG_INFO=$(su builder -c "makepkg --packagelist" | head -n 1)
-            PKG_FILE_BASE=$(basename "$PKG_INFO" | sed -E 's/-(x86_64|any)\.pkg\.tar.*//')
+            PKG_BASENAME=$(basename "$PKG_INFO")
+            PKG_VER_REL=$(echo "$PKG_BASENAME" | sed -E 's/-(x86_64|any)\.pkg\.tar\..*//')
 
-            # Hem Git deposunda hem DB icinde var mi kontrol et
-            if ls "/storage/${PKG_FILE_BASE}-"*.pkg.tar.zst 1> /dev/null 2>&1 || tar -ztf "/storage/base-${{ matrix.arch }}.db.tar.gz" 2>/dev/null | grep -q "^${PKG_FILE_BASE}/"; then
-              echo "GUNCEL: $PKG_FILE_BASE"
+            if [ -f "/storage/${REPO_NAME}.db.tar.gz" ] && tar -ztf "/storage/${REPO_NAME}.db.tar.gz" 2>/dev/null | grep -q "^${PKG_VER_REL}/"; then
+              echo "GUNCEL: $PKG_VER_REL"
               continue
             fi
 
-            echo "=== DERLENIYOR: $PKG_FILE_BASE [${{ matrix.arch }}] ==="
+            echo "=== DERLENIYOR: $PKG_BASENAME [${{ matrix.arch }}] ==="
             if su builder -c "TMPDIR=/home/builder/tmp makepkg -s --noconfirm --nocheck --skippgpcheck"; then
-              find . -maxdepth 1 -name "*.pkg.tar.zst" -exec cp {} /out/ \;
+              find . -maxdepth 1 -name "*.pkg.tar.*" -exec cp {} /out/ \;
             else
               echo "UYARI: $DIR_NAME derlenemedi, geciliyor..."
             fi
             rm -rf /build/*
           done < "$GITHUB_WORKSPACE/packages.txt"
 
-      - name: Mimari Deposuna (Git + Releases Hibrit) Yukle ve DB Guncelle
+      - name: Paketleri ve DB Dosyalarini Base-Linux/base-noV Release'e Yukle
         env:
           GH_TOKEN: ${{ secrets.BREAKC_TOKEN }}
-          TARGET_REPO: ${{ github.repository_owner }}/base-${{ matrix.arch }}
+          RELEASE_TAG: ${{ env.REPO_NAME }}-${{ matrix.arch }}
         run: |
-          if ! ls /out/*.pkg.tar.zst 1> /dev/null 2>&1; then
+          if ! ls /out/*.pkg.tar.* 1> /dev/null 2>&1; then
             echo "Yeni derlenen paket yok."
             exit 0
           fi
@@ -110,44 +119,60 @@ jobs:
           API=$(echo "YXBpLmdpdGh1Yi5jb20=" | base64 -d)
           UPL=$(echo "dXBsb2Fkcy5naXRodWIuY29t" | base64 -d)
 
-          git config --global user.name "breakc"
-          git config --global user.email "comp@base-os.vercel.app"
+          REL_JSON=$(curl -s -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://${API}/repos/${RELEASE_REPO}/releases/tags/${RELEASE_TAG}")
+          REL_ID=$(echo "$REL_JSON" | jq -r '.id // empty')
+
+          if [ -z "$REL_ID" ]; then
+            REL_JSON=$(curl -s -X POST -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Content-Type: application/json" \
+              -d "{\"tag_name\":\"${RELEASE_TAG}\",\"name\":\"${REPO_NAME} (${{ matrix.arch }})\",\"body\":\"Automated packages and pacman database\"}" \
+              "https://${API}/repos/${RELEASE_REPO}/releases")
+            REL_ID=$(echo "$REL_JSON" | jq -r '.id // empty')
+          fi
+
+          if [ -z "$REL_ID" ]; then
+            echo "HATA: Release olusturulamadi veya bulunamadi (${RELEASE_REPO} @ ${RELEASE_TAG})."
+            exit 1
+          fi
+
+          upload_asset() {
+            local file_path="$1"
+            local asset_name
+            asset_name=$(basename "$file_path")
+
+            EXISTING_ASSETS=$(curl -s -H "Authorization: Bearer ${GH_TOKEN}" \
+              "https://${API}/repos/${RELEASE_REPO}/releases/${REL_ID}/assets?per_page=100")
+
+            for asset_id in $(echo "$EXISTING_ASSETS" | jq -r --arg name "$asset_name" '.[] | select(.name == $name) | .id'); do
+              curl -s -X DELETE -H "Authorization: Bearer ${GH_TOKEN}" \
+                "https://${API}/repos/${RELEASE_REPO}/releases/assets/${asset_id}" > /dev/null
+            done
+
+            curl -fsSL -X POST -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Content-Type: application/octet-stream" \
+              --data-binary @"$file_path" \
+              "https://${UPL}/repos/${RELEASE_REPO}/releases/${REL_ID}/assets?name=${asset_name}" > /dev/null
+            echo "Yuklendi: $asset_name"
+          }
 
           cd /storage
-          for pkgfile in /out/*.pkg.tar.zst; do
-            FNAME=$(basename "$pkgfile")
-            BASE_NAME=$(echo "$FNAME" | sed -E 's/-[0-9].*//')
-            SIZE_MB=$(du -m "$pkgfile" | cut -f1)
+          DB_TAR="${REPO_NAME}.db.tar.gz"
+          FILES_TAR="${REPO_NAME}.files.tar.gz"
 
-            rm -f "/storage/${BASE_NAME}-"*.pkg.tar.zst
+          repo-add -R "$DB_TAR" /out/*.pkg.tar.*
 
-            if [ "$SIZE_MB" -lt 98 ]; then
-              cp "$pkgfile" "/storage/"
-            else
-              echo "=== BUYUK PAKET (${SIZE_MB}MB): $FNAME Releases'a yukleniyor ==="
-              REL_ID=$(curl -s -H "Authorization: token ${GH_TOKEN}" "https://${API}/repos/${TARGET_REPO}/releases/tags/packages" | grep -m1 '"id":' | tr -dc '0-9' || true)
-              if [ -z "$REL_ID" ]; then
-                REL_ID=$(curl -s -X POST -H "Authorization: token ${GH_TOKEN}" -H "Content-Type: application/json" \
-                  -d '{"tag_name":"packages","name":"Base OS '"${{ matrix.arch }}"' Large Packages","body":"Packages over 98MB"}' \
-                  "https://${API}/repos/${TARGET_REPO}/releases" | grep -m1 '"id":' | tr -dc '0-9')
-              fi
-              curl -s -X POST -H "Authorization: token ${GH_TOKEN}" -H "Content-Type: application/octet-stream" \
-                --data-binary @"$pkgfile" \
-                "https://${UPL}/repos/${TARGET_REPO}/releases/${REL_ID}/assets?name=${FNAME}" > /dev/null
-            fi
+          rm -f "${REPO_NAME}.db" "${REPO_NAME}.files"
+          cp "$DB_TAR" "${REPO_NAME}.db"
+          [ -f "$FILES_TAR" ] && cp "$FILES_TAR" "${REPO_NAME}.files"
+
+          for pkgfile in /out/*.pkg.tar.*; do
+            upload_asset "$pkgfile"
           done
 
-          # Tum yeni paketleri (kucuk+buyuk) veritabanina kaydet
-          repo-add "base-${{ matrix.arch }}.db.tar.gz" /out/*.pkg.tar.zst
-
-          rm -f "base-${{ matrix.arch }}.db" "base-${{ matrix.arch }}.files"
-          cp "base-${{ matrix.arch }}.db.tar.gz" "base-${{ matrix.arch }}.db"
-          cp "base-${{ matrix.arch }}.files.tar.gz" "base-${{ matrix.arch }}.files"
-
-          git add .
-          git commit -m "Update custom packages (${{ matrix.arch }}) via breakc" || exit 0
-
-          for i in {1..5}; do
-            git pull --rebase origin main && git push origin main && break
-            sleep 3
-          done
+          upload_asset "/storage/${DB_TAR}"
+          upload_asset "/storage/${REPO_NAME}.db"
+          if [ -f "/storage/${FILES_TAR}" ]; then
+            upload_asset "/storage/${FILES_TAR}"
+            upload_asset "/storage/${REPO_NAME}.files"
+          fi
