@@ -121,6 +121,7 @@ https://aur.archlinux.org/adbugger-bin.git
 https://aur.archlinux.org/adbyss-bin.git
 https://aur.archlinux.org/adcode-bin.git
 https://aur.archlinux.org/addrforge-bin.git
+https://aur.archlinux.org/addwater-bin.git
 https://aur.archlinux.org/adfinis-rclone-mgr-bin.git
 https://aur.archlinux.org/adguard-cli-bin.git
 https://aur.archlinux.org/adguard-cli-nightly-bin.git
@@ -1569,6 +1570,7 @@ https://aur.archlinux.org/bo_music-bin.git
 https://aur.archlinux.org/board4you-bin.git
 https://aur.archlinux.org/boardy-server-bin.git
 https://aur.archlinux.org/boats-animator-bin.git
+https://aur.archlinux.org/bobby-bin.git
 https://aur.archlinux.org/boflink-bin.git
 https://aur.archlinux.org/boiler-writter-bin.git
 https://aur.archlinux.org/boilr-bin.git
@@ -1891,6 +1893,7 @@ https://aur.archlinux.org/bulkurlopener-bin.git
 https://aur.archlinux.org/bulldog-amp-bin.git
 https://aur.archlinux.org/bullet-bin.git
 https://aur.archlinux.org/bulloak-bin.git
+https://aur.archlinux.org/bulwark-bin.git
 https://aur.archlinux.org/bumper-bin.git
 https://aur.archlinux.org/bun-bin.git
 https://aur.archlinux.org/bun-profile-bin.git
@@ -5694,6 +5697,7 @@ https://aur.archlinux.org/ghc9.8-bin.git
 https://aur.archlinux.org/ghch-bin.git
 https://aur.archlinux.org/ghciwatch-bin.git
 https://aur.archlinux.org/ghcup-hs-bin.git
+https://aur.archlinux.org/ghf-bin.git
 https://aur.archlinux.org/ghgrab-bin.git
 https://aur.archlinux.org/ghidra-eclipse-plugins-bin.git
 https://aur.archlinux.org/ghidra-extension-hexagon-bin.git
@@ -5768,6 +5772,7 @@ https://aur.archlinux.org/git-light-bin.git
 https://aur.archlinux.org/git-mirror-bin.git
 https://aur.archlinux.org/git-mkver-bin.git
 https://aur.archlinux.org/git-orchard-bin.git
+https://aur.archlinux.org/git-ownership-bin.git
 https://aur.archlinux.org/git-pages-cli-bin.git
 https://aur.archlinux.org/git-pair-bin.git
 https://aur.archlinux.org/git-profile-switcher-bin.git
@@ -7530,6 +7535,7 @@ https://aur.archlinux.org/jesc-configurator-bin.git
 https://aur.archlinux.org/jet-bin.git
 https://aur.archlinux.org/jet-pilot-bin.git
 https://aur.archlinux.org/jet1090-bin.git
+https://aur.archlinux.org/jetdb-cli-bin.git
 https://aur.archlinux.org/jevlint-bin.git
 https://aur.archlinux.org/jextract-bin.git
 https://aur.archlinux.org/jf-bin.git
@@ -8268,6 +8274,7 @@ https://aur.archlinux.org/kwalletcli-bin.git
 https://aur.archlinux.org/kwant-bin.git
 https://aur.archlinux.org/kwctl-bin.git
 https://aur.archlinux.org/kwebbol-bin.git
+https://aur.archlinux.org/kwing-bin.git
 https://aur.archlinux.org/kwok-bin.git
 https://aur.archlinux.org/kwt-bin.git
 https://aur.archlinux.org/kwybars-bin.git
@@ -9813,6 +9820,7 @@ https://aur.archlinux.org/mirrord-bin.git
 https://aur.archlinux.org/mirrormagic-bin.git
 https://aur.archlinux.org/mirrorproxy-bin.git
 https://aur.archlinux.org/miru-go-bin.git
+https://aur.archlinux.org/misalatv-bin.git
 https://aur.archlinux.org/misari-bin.git
 https://aur.archlinux.org/misconfig-mapper-bin.git
 https://aur.archlinux.org/mise-bin.git
@@ -12429,6 +12437,8 @@ https://aur.archlinux.org/postybirb-bin.git
 https://aur.archlinux.org/postybirb-plus-bin.git
 https://aur.archlinux.org/pot-translation-bin.git
 https://aur.archlinux.org/povly-stream-bin.git
+https://aur.archlinux.org/povly-stream-v3-bin.git
+https://aur.archlinux.org/povly-stream-v4-bin.git
 https://aur.archlinux.org/powder-player-bin.git
 https://aur.archlinux.org/powder-toy-bin.git
 https://aur.archlinux.org/powder-toy-jacob1-bin.git
@@ -12452,6 +12462,7 @@ https://aur.archlinux.org/powhttp-bin.git
 https://aur.archlinux.org/ppet3-bin.git
 https://aur.archlinux.org/pphack-bin.git
 https://aur.archlinux.org/pplink-bin.git
+https://aur.archlinux.org/ppm-bin.git
 https://aur.archlinux.org/ppq-whisper-bin.git
 https://aur.archlinux.org/ppr-bin.git
 https://aur.archlinux.org/ppsspp-bin.git
@@ -12803,6 +12814,7 @@ https://aur.archlinux.org/python-onnxruntime-core-bin.git
 https://aur.archlinux.org/python-open3d-bin.git
 https://aur.archlinux.org/python-parsing-bin.git
 https://aur.archlinux.org/python-patchright-bin.git
+https://aur.archlinux.org/python-pdf-inspector-bin.git
 https://aur.archlinux.org/python-primp-bin.git
 https://aur.archlinux.org/python-project-generator-bin.git
 https://aur.archlinux.org/python-prometheus-fastapi-instrumentator-bin.git
@@ -13418,6 +13430,7 @@ https://aur.archlinux.org/revbayes-bin.git
 https://aur.archlinux.org/revdiff-bin.git
 https://aur.archlinux.org/reviewdog-bin.git
 https://aur.archlinux.org/reviewengine-bin.git
+https://aur.archlinux.org/revin-bin.git
 https://aur.archlinux.org/revision-bin.git
 https://aur.archlinux.org/reviu-bin.git
 https://aur.archlinux.org/revmux-bin.git
@@ -15387,6 +15400,7 @@ https://aur.archlinux.org/sx-search-bin.git
 https://aur.archlinux.org/syk-bin.git
 https://aur.archlinux.org/symdirs-bin.git
 https://aur.archlinux.org/symfony-cli-bin.git
+https://aur.archlinux.org/symphh-bin.git
 https://aur.archlinux.org/symphonie-bin.git
 https://aur.archlinux.org/sympozium-bin.git
 https://aur.archlinux.org/syn-audio-player-bin.git
@@ -15739,6 +15753,7 @@ https://aur.archlinux.org/termua-bin.git
 https://aur.archlinux.org/termusix-bin.git
 https://aur.archlinux.org/termviz-bin.git
 https://aur.archlinux.org/termy-bin.git
+https://aur.archlinux.org/tern-bin.git
 https://aur.archlinux.org/terra-bin.git
 https://aur.archlinux.org/terraboard-bin.git
 https://aur.archlinux.org/terraform-bin.git
@@ -15847,6 +15862,7 @@ https://aur.archlinux.org/theia-de-bin.git
 https://aur.archlinux.org/themis-bin.git
 https://aur.archlinux.org/theophany-bin.git
 https://aur.archlinux.org/thermic-bin.git
+https://aur.archlinux.org/thermite-bin.git
 https://aur.archlinux.org/thermorawfileparser-bin.git
 https://aur.archlinux.org/thes-bin.git
 https://aur.archlinux.org/thesio-bin.git
@@ -16600,6 +16616,7 @@ https://aur.archlinux.org/ungoogled-chromium-bin.git
 https://aur.archlinux.org/ungoogled-chromium-ru-ca-bin.git
 https://aur.archlinux.org/ungoogled-chromium-widevine-bin.git
 https://aur.archlinux.org/ungoogled-vulcanium-bin.git
+https://aur.archlinux.org/unhush-bin.git
 https://aur.archlinux.org/uni-sync-bin.git
 https://aur.archlinux.org/unibackpack-bin.git
 https://aur.archlinux.org/unibarrage-bin.git
@@ -16920,6 +16937,7 @@ https://aur.archlinux.org/vide_cli-bin.git
 https://aur.archlinux.org/video-chapter-injector-bin.git
 https://aur.archlinux.org/video-downloader-mygo-bin.git
 https://aur.archlinux.org/video-hub-app-bin.git
+https://aur.archlinux.org/videorc-bin.git
 https://aur.archlinux.org/vidmerger-bin.git
 https://aur.archlinux.org/vidocq-bin.git
 https://aur.archlinux.org/vidshotter-bin.git
@@ -17248,6 +17266,7 @@ https://aur.archlinux.org/waydroidsu-bin.git
 https://aur.archlinux.org/wayfinder-maps-bin.git
 https://aur.archlinux.org/wayfix-bin.git
 https://aur.archlinux.org/wayhud-bin.git
+https://aur.archlinux.org/wayland-mcp-bin.git
 https://aur.archlinux.org/waylandshot-bin.git
 https://aur.archlinux.org/wayle-bin.git
 https://aur.archlinux.org/waynote-bin.git
