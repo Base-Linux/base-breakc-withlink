@@ -1,4 +1,5 @@
 Base-Linux/kitsu-browser
+Base-Linux/basecreat-plymouth
 https://aur.archlinux.org/android-studio.git
 https://aur.archlinux.org/anydesk-bin.git
 https://aur.archlinux.org/artcraft-launcher-bin.git
