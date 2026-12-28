@@ -46,3 +46,4 @@ https://aur.archlinux.org/whatsapp-for-linux.git
 https://aur.archlinux.org/windsurf-bin.git
 https://aur.archlinux.org/zen-browser-bin.git
 https://aur.archlinux.org/zoom.git
+https://aur.archlinux.org/friction.git
