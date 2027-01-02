@@ -225,6 +225,8 @@ https://aur.archlinux.org/agentop-bin.git
 https://aur.archlinux.org/agentpane-bin.git
 https://aur.archlinux.org/agentpipe-bin.git
 https://aur.archlinux.org/agentrq-bin.git
+https://aur.archlinux.org/agents-chat-list-manager-bin.git
+https://aur.archlinux.org/agents-chat-list-manager-cli-bin.git
 https://aur.archlinux.org/agentsecrets-bin.git
 https://aur.archlinux.org/agentsmith-bin.git
 https://aur.archlinux.org/agentsroom-bin.git
@@ -269,6 +271,7 @@ https://aur.archlinux.org/aibrowsertoolkit-bin.git
 https://aur.archlinux.org/aic-bin.git
 https://aur.archlinux.org/aichat-ng-bin.git
 https://aur.archlinux.org/aicoworker-bin.git
+https://aur.archlinux.org/aide-bin.git
 https://aur.archlinux.org/aigate-bin.git
 https://aur.archlinux.org/aigitcommit-bin.git
 https://aur.archlinux.org/aihub-bin.git
@@ -780,6 +783,7 @@ https://aur.archlinux.org/arm-toolchain-for-embedded-bin.git
 https://aur.archlinux.org/arma3-unix-launcher-bin.git
 https://aur.archlinux.org/armada-bin.git
 https://aur.archlinux.org/armagetronad-experimental-bin.git
+https://aur.archlinux.org/arman-vpn-client-bin.git
 https://aur.archlinux.org/armasync-bin.git
 https://aur.archlinux.org/armbian-imager-bin.git
 https://aur.archlinux.org/armeb-none-eabi-gcc75-linaro-bin.git
@@ -914,6 +918,7 @@ https://aur.archlinux.org/aster-mail-bin.git
 https://aur.archlinux.org/asteriaray-bin.git
 https://aur.archlinux.org/asteroids-bin.git
 https://aur.archlinux.org/astra-airlock-bin.git
+https://aur.archlinux.org/astra-atlas-bin.git
 https://aur.archlinux.org/astra-luajit-bin.git
 https://aur.archlinux.org/astra-luau-bin.git
 https://aur.archlinux.org/astra-music-bin.git
@@ -1251,8 +1256,10 @@ https://aur.archlinux.org/bazel3-bin.git
 https://aur.archlinux.org/bb-bin.git
 https://aur.archlinux.org/bb-desktop-bin.git
 https://aur.archlinux.org/bb_launcher-bin.git
+https://aur.archlinux.org/bbat-bin.git
 https://aur.archlinux.org/bbcli-tui-bin.git
 https://aur.archlinux.org/bbdown-bin.git
+https://aur.archlinux.org/bbench-bin.git
 https://aur.archlinux.org/bbg-bin.git
 https://aur.archlinux.org/bbhost-desktop-bin.git
 https://aur.archlinux.org/bbs-go-bin.git
@@ -1366,6 +1373,7 @@ https://aur.archlinux.org/bfg-bin.git
 https://aur.archlinux.org/bflat-bin.git
 https://aur.archlinux.org/bforartists-bin.git
 https://aur.archlinux.org/bfree-bin.git
+https://aur.archlinux.org/bfzf-bin.git
 https://aur.archlinux.org/bgmn-bin.git
 https://aur.archlinux.org/bgpalerter-bin.git
 https://aur.archlinux.org/bgrep-bin.git
@@ -1557,9 +1565,12 @@ https://aur.archlinux.org/blogsync-bin.git
 https://aur.archlinux.org/blogwatcher-bin.git
 https://aur.archlinux.org/blood-bin.git
 https://aur.archlinux.org/blood-lang-bin.git
+https://aur.archlinux.org/blood-loc-bin.git
+https://aur.archlinux.org/blood-sd-bin.git
 https://aur.archlinux.org/blood-tools-bin.git
 https://aur.archlinux.org/bloodborne-lantern-engine-linux-bin.git
 https://aur.archlinux.org/bloodcube-bin.git
+https://aur.archlinux.org/bloodmail-bin.git
 https://aur.archlinux.org/bloodshell-bin.git
 https://aur.archlinux.org/bloodshot-bin.git
 https://aur.archlinux.org/bloom-bin.git
@@ -1586,6 +1597,7 @@ https://aur.archlinux.org/blush-bin.git
 https://aur.archlinux.org/bm-bin.git
 https://aur.archlinux.org/bm64recomp-bin.git
 https://aur.archlinux.org/bmcctl-bin.git
+https://aur.archlinux.org/bmd-bin.git
 https://aur.archlinux.org/bmm-bin.git
 https://aur.archlinux.org/bmputil-bin.git
 https://aur.archlinux.org/bms-shell-bin.git
@@ -1872,6 +1884,7 @@ https://aur.archlinux.org/brutespray-bin.git
 https://aur.archlinux.org/brutus-bin.git
 https://aur.archlinux.org/brygge-bin.git
 https://aur.archlinux.org/bs-manager-bin.git
+https://aur.archlinux.org/bsed-bin.git
 https://aur.archlinux.org/bsky-cli-bin.git
 https://aur.archlinux.org/bsky-electron-bin.git
 https://aur.archlinux.org/bsort-bin.git
@@ -1940,6 +1953,7 @@ https://aur.archlinux.org/butane-bin.git
 https://aur.archlinux.org/butter-launcher-bin.git
 https://aur.archlinux.org/buttery-bin.git
 https://aur.archlinux.org/buzz-bin.git
+https://aur.archlinux.org/bwc-bin.git
 https://aur.archlinux.org/bws-bin.git
 https://aur.archlinux.org/byedpi-bin.git
 https://aur.archlinux.org/bypass-bin.git
@@ -2480,6 +2494,7 @@ https://aur.archlinux.org/clash-rs-bin.git
 https://aur.archlinux.org/clash-verge-bin.git
 https://aur.archlinux.org/clash-verge-rev-autobuild-bin.git
 https://aur.archlinux.org/clash-verge-rev-bin.git
+https://aur.archlinux.org/clash-x-private-bin.git
 https://aur.archlinux.org/clashctl-bin.git
 https://aur.archlinux.org/clashmi-bin.git
 https://aur.archlinux.org/clasht-bin.git
@@ -2711,6 +2726,8 @@ https://aur.archlinux.org/code2prompt-bin.git
 https://aur.archlinux.org/codeaf-bin.git
 https://aur.archlinux.org/codeany-bin.git
 https://aur.archlinux.org/codearts-agent-bin.git
+https://aur.archlinux.org/codebabby-cn-bin.git
+https://aur.archlinux.org/codebabby-cn-m87-bin.git
 https://aur.archlinux.org/codebase-memory-mcp-bin.git
 https://aur.archlinux.org/codebase-memory-mcp-ui-bin.git
 https://aur.archlinux.org/codebase-viewer-bin.git
@@ -4196,6 +4213,7 @@ https://aur.archlinux.org/ech0-bin.git
 https://aur.archlinux.org/echidna-bin.git
 https://aur.archlinux.org/echo-music-bin.git
 https://aur.archlinux.org/echo-music-desktop-bin.git
+https://aur.archlinux.org/echo-music-player-bin.git
 https://aur.archlinux.org/echo-vn-bin.git
 https://aur.archlinux.org/echobird-bin.git
 https://aur.archlinux.org/echonoting-bin.git
@@ -4582,6 +4600,7 @@ https://aur.archlinux.org/enzo-bin.git
 https://aur.archlinux.org/eol-bin.git
 https://aur.archlinux.org/eontimer-bin.git
 https://aur.archlinux.org/eonza-bin.git
+https://aur.archlinux.org/eos-bin.git
 https://aur.archlinux.org/epherome-bin.git
 https://aur.archlinux.org/epic-games-launcher-bin.git
 https://aur.archlinux.org/epic-games-launcher-proton-bin.git
@@ -4715,6 +4734,7 @@ https://aur.archlinux.org/excalidraw-pake-bin.git
 https://aur.archlinux.org/excel-parser-processor-bin.git
 https://aur.archlinux.org/exchango-bin.git
 https://aur.archlinux.org/excise-bin.git
+https://aur.archlinux.org/exclusive-desktop-bin.git
 https://aur.archlinux.org/exdesktop-bin.git
 https://aur.archlinux.org/exdupe-bin.git
 https://aur.archlinux.org/exercism-bin.git
@@ -4738,6 +4758,7 @@ https://aur.archlinux.org/explorama-bin.git
 https://aur.archlinux.org/explorenova-bin.git
 https://aur.archlinux.org/expo-orbit-bin.git
 https://aur.archlinux.org/exportarr-bin.git
+https://aur.archlinux.org/exposuremap-bin.git
 https://aur.archlinux.org/expresslrs-configurator-bin.git
 https://aur.archlinux.org/extempore-bin.git
 https://aur.archlinux.org/extera-next-bin.git
@@ -7661,6 +7682,7 @@ https://aur.archlinux.org/jhentai-bin.git
 https://aur.archlinux.org/jicofo-bin.git
 https://aur.archlinux.org/jicofo-nightly-bin.git
 https://aur.archlinux.org/jid-bin.git
+https://aur.archlinux.org/jieqiao-bin.git
 https://aur.archlinux.org/jiffy-bin.git
 https://aur.archlinux.org/jigdo-bin.git
 https://aur.archlinux.org/jikkou-bin.git
@@ -8205,6 +8227,7 @@ https://aur.archlinux.org/koishi-desktop-bin.git
 https://aur.archlinux.org/koishipro-bin.git
 https://aur.archlinux.org/koka-bin.git
 https://aur.archlinux.org/kokon-bin.git
+https://aur.archlinux.org/kolimi-desktop-bin.git
 https://aur.archlinux.org/kolor-keyboard-bin.git
 https://aur.archlinux.org/koma-bin.git
 https://aur.archlinux.org/komai-bin.git
@@ -8515,6 +8538,7 @@ https://aur.archlinux.org/lazyagent-go-bin.git
 https://aur.archlinux.org/lazyagents-bin.git
 https://aur.archlinux.org/lazyansible-bin.git
 https://aur.archlinux.org/lazybw-bin.git
+https://aur.archlinux.org/lazycamp-bin.git
 https://aur.archlinux.org/lazycat-ime-bin.git
 https://aur.archlinux.org/lazyclash-bin.git
 https://aur.archlinux.org/lazycmake-bin.git
@@ -9819,6 +9843,7 @@ https://aur.archlinux.org/mhgurecomp-bin.git
 https://aur.archlinux.org/mhgurecomp-prerelease-bin.git
 https://aur.archlinux.org/mhrv-rs-bin.git
 https://aur.archlinux.org/mhy-warp-bin.git
+https://aur.archlinux.org/mi-agent-bin.git
 https://aur.archlinux.org/mi-home-toolkit-bin.git
 https://aur.archlinux.org/miabi-bin.git
 https://aur.archlinux.org/mianling-ai-bin.git
@@ -10004,6 +10029,7 @@ https://aur.archlinux.org/mithka-bin.git
 https://aur.archlinux.org/mithril-bin.git
 https://aur.archlinux.org/mitk-bin.git
 https://aur.archlinux.org/mitos-editor-bin.git
+https://aur.archlinux.org/mitsuki-bin.git
 https://aur.archlinux.org/mitsuzo-bin.git
 https://aur.archlinux.org/mixin-bin.git
 https://aur.archlinux.org/mixtapes-bin.git
@@ -11282,6 +11308,7 @@ https://aur.archlinux.org/omnidb-bin.git
 https://aur.archlinux.org/omnidb-server-bin.git
 https://aur.archlinux.org/omnidiff-bin.git
 https://aur.archlinux.org/omnidotdev-beacon-gateway-bin.git
+https://aur.archlinux.org/omnidotdev-can-opener-bin.git
 https://aur.archlinux.org/omnidotdev-cli-bin.git
 https://aur.archlinux.org/omnidotdev-creator-cli-bin.git
 https://aur.archlinux.org/omnidotdev-eden-bin.git
@@ -11323,6 +11350,7 @@ https://aur.archlinux.org/onessh-bin.git
 https://aur.archlinux.org/onetagger-bin.git
 https://aur.archlinux.org/onetalker-bin.git
 https://aur.archlinux.org/oneweb-bin.git
+https://aur.archlinux.org/onioninator-bin.git
 https://aur.archlinux.org/onionpipe-bin.git
 https://aur.archlinux.org/onionscan-bin.git
 https://aur.archlinux.org/onivim2-bin.git
@@ -11694,6 +11722,7 @@ https://aur.archlinux.org/oselas-2014.12-arm-v7a-linux-gnueabihf-bin.git
 https://aur.archlinux.org/oselas-aarch64-v8a-linux-gnu-bin.git
 https://aur.archlinux.org/oselas-arm-v7a-linux-gnueabihf-bin.git
 https://aur.archlinux.org/oselas-mipsel-softfloat-linux-gnu-bin.git
+https://aur.archlinux.org/osert-suite-bin.git
 https://aur.archlinux.org/oshabi-bin.git
 https://aur.archlinux.org/oshot-bin.git
 https://aur.archlinux.org/osintdb-bin.git
@@ -11738,6 +11767,7 @@ https://aur.archlinux.org/otf-tiro-indigo-bin.git
 https://aur.archlinux.org/otfx-bin.git
 https://aur.archlinux.org/otk-bin.git
 https://aur.archlinux.org/otomusic-bin.git
+https://aur.archlinux.org/otop-bin.git
 https://aur.archlinux.org/otpauth-bin.git
 https://aur.archlinux.org/otree-bin.git
 https://aur.archlinux.org/otui-bin.git
@@ -12181,6 +12211,7 @@ https://aur.archlinux.org/philosopher-bin.git
 https://aur.archlinux.org/philosophic-moon-bin.git
 https://aur.archlinux.org/phiola-bin.git
 https://aur.archlinux.org/phira-bin.git
+https://aur.archlinux.org/phitex-bin.git
 https://aur.archlinux.org/phnx-bin.git
 https://aur.archlinux.org/pho-bin.git
 https://aur.archlinux.org/phoenix-auth-bin.git
@@ -12417,6 +12448,7 @@ https://aur.archlinux.org/plasma-tokamak-bin.git
 https://aur.archlinux.org/plasmazones-bin.git
 https://aur.archlinux.org/plasticity-bin.git
 https://aur.archlinux.org/plata-theme-bin.git
+https://aur.archlinux.org/platinumspoon-beta-bin.git
 https://aur.archlinux.org/platinumspoon-bin.git
 https://aur.archlinux.org/platypus-db-bin.git
 https://aur.archlinux.org/playconsole-cli-bin.git
@@ -12983,6 +13015,7 @@ https://aur.archlinux.org/pyrite64-bin.git
 https://aur.archlinux.org/pyroscope-bin.git
 https://aur.archlinux.org/pyrra-bin.git
 https://aur.archlinux.org/pysentry-bin.git
+https://aur.archlinux.org/pyside2-bin.git
 https://aur.archlinux.org/pyston-bin.git
 https://aur.archlinux.org/python-agent-rtfm-bin.git
 https://aur.archlinux.org/python-angr-bin.git
@@ -13410,6 +13443,7 @@ https://aur.archlinux.org/read-aware-bin.git
 https://aur.archlinux.org/readany-bin.git
 https://aur.archlinux.org/readarr-develop-bin.git
 https://aur.archlinux.org/readarr-nightly-bin.git
+https://aur.archlinux.org/readaware-bin.git
 https://aur.archlinux.org/readeck-bin.git
 https://aur.archlinux.org/reader-bin.git
 https://aur.archlinux.org/reader-pro-bin.git
@@ -13486,6 +13520,7 @@ https://aur.archlinux.org/redpanda-cpp-bin.git
 https://aur.archlinux.org/redpwnpow-bin.git
 https://aur.archlinux.org/redragon-rgb-bin.git
 https://aur.archlinux.org/redress-bin.git
+https://aur.archlinux.org/redtty-bin.git
 https://aur.archlinux.org/redu-bin.git
 https://aur.archlinux.org/reductstore-bin.git
 https://aur.archlinux.org/redumper-bin.git
@@ -13524,6 +13559,7 @@ https://aur.archlinux.org/relaybar-bin.git
 https://aur.archlinux.org/relaypony-bin.git
 https://aur.archlinux.org/release-tag-bin.git
 https://aur.archlinux.org/relic-secrets-bin.git
+https://aur.archlinux.org/reliq3d-studio-bin.git
 https://aur.archlinux.org/relive-bin.git
 https://aur.archlinux.org/relspec-bin.git
 https://aur.archlinux.org/rem-player-bin.git
@@ -13665,6 +13701,7 @@ https://aur.archlinux.org/rewindvm-bin.git
 https://aur.archlinux.org/rewinged-bin.git
 https://aur.archlinux.org/rex-bin.git
 https://aur.archlinux.org/rex-preview-bin.git
+https://aur.archlinux.org/rex-rune-bin.git
 https://aur.archlinux.org/rex-snapshot-bin.git
 https://aur.archlinux.org/rex-terminal-bin.git
 https://aur.archlinux.org/rex-tui-bin.git
@@ -14094,6 +14131,7 @@ https://aur.archlinux.org/rustowl-bin.git
 https://aur.archlinux.org/rustpad-bin.git
 https://aur.archlinux.org/rustpos-bin.git
 https://aur.archlinux.org/rustqc-bin.git
+https://aur.archlinux.org/rustudio-bin.git
 https://aur.archlinux.org/rustune-bin.git
 https://aur.archlinux.org/rustunnel-bin.git
 https://aur.archlinux.org/rusty-amp-bin.git
@@ -14502,6 +14540,7 @@ https://aur.archlinux.org/shards-ai-bin.git
 https://aur.archlinux.org/shardx-launcher-bin.git
 https://aur.archlinux.org/shardy-rs-bin.git
 https://aur.archlinux.org/sharefi-electron-bin.git
+https://aur.archlinux.org/sharex-gpui-bin.git
 https://aur.archlinux.org/sharik-bin.git
 https://aur.archlinux.org/sharkfin-keyboard-bin.git
 https://aur.archlinux.org/sharkord-bin.git
@@ -15437,6 +15476,7 @@ https://aur.archlinux.org/strata-app-bin.git
 https://aur.archlinux.org/strata-bin.git
 https://aur.archlinux.org/strata-engine-bin.git
 https://aur.archlinux.org/strata-fm-pre-bin.git
+https://aur.archlinux.org/strata-gfx803-bin.git
 https://aur.archlinux.org/strata-manager-bin.git
 https://aur.archlinux.org/strata-terminal-bin.git
 https://aur.archlinux.org/stratagram-bin.git
@@ -15741,6 +15781,7 @@ https://aur.archlinux.org/syswatch-bin.git
 https://aur.archlinux.org/szs-bin.git
 https://aur.archlinux.org/szyszka-bin.git
 https://aur.archlinux.org/t-rec-bin.git
+https://aur.archlinux.org/t1000-bin.git
 https://aur.archlinux.org/t1161-driver-bin.git
 https://aur.archlinux.org/t2stock-bin.git
 https://aur.archlinux.org/t3-code-cli-bin.git
@@ -16973,6 +17014,7 @@ https://aur.archlinux.org/upgr-bin.git
 https://aur.archlinux.org/uplexa-bin.git
 https://aur.archlinux.org/uplift-bin.git
 https://aur.archlinux.org/uplink-irc-bin.git
+https://aur.archlinux.org/uplink1030-bin.git
 https://aur.archlinux.org/upmd-bin.git
 https://aur.archlinux.org/upmix-core-bin.git
 https://aur.archlinux.org/upmix-core-legacy-bin.git
@@ -17233,6 +17275,7 @@ https://aur.archlinux.org/video-chapter-injector-bin.git
 https://aur.archlinux.org/video-converter-daemon-bin.git
 https://aur.archlinux.org/video-downloader-mygo-bin.git
 https://aur.archlinux.org/video-hub-app-bin.git
+https://aur.archlinux.org/videofm-bin.git
 https://aur.archlinux.org/videorc-bin.git
 https://aur.archlinux.org/vidmerger-bin.git
 https://aur.archlinux.org/vidocq-bin.git
@@ -17857,6 +17900,8 @@ https://aur.archlinux.org/wordle-cli-bin.git
 https://aur.archlinux.org/wordle-tui-bin.git
 https://aur.archlinux.org/words-picker-bin.git
 https://aur.archlinux.org/work-bin.git
+https://aur.archlinux.org/workbabby-cn-bin.git
+https://aur.archlinux.org/workbabby-cn-m87-bin.git
 https://aur.archlinux.org/workbuddy-bin.git
 https://aur.archlinux.org/workbuddy-cn-bin.git
 https://aur.archlinux.org/workbuddy-international-bin.git
@@ -18373,12 +18418,14 @@ https://aur.archlinux.org/zebar-bin.git
 https://aur.archlinux.org/zed-bin.git
 https://aur.archlinux.org/zed-cn-bin.git
 https://aur.archlinux.org/zed-i18n-bin.git
+https://aur.archlinux.org/zed-markdown-bin.git
 https://aur.archlinux.org/zed-preview-bin.git
 https://aur.archlinux.org/zed-private-bin.git
 https://aur.archlinux.org/zed-sdk-bin.git
 https://aur.archlinux.org/zed-v3-bin.git
 https://aur.archlinux.org/zedis-bin.git
 https://aur.archlinux.org/zedra-bin.git
+https://aur.archlinux.org/zedsecure-appimage-bin.git
 https://aur.archlinux.org/zedsecure-bin.git
 https://aur.archlinux.org/zeed-bin.git
 https://aur.archlinux.org/zeen-bin.git
